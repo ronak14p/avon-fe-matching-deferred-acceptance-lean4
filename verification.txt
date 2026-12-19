@@ -1,0 +1,5 @@
+n=2, quotas=(1, 1), complete=False: profiles=625, stable-count histogram=[(1, 623), (2, 2)], IR=1687, improvement cases=144, unilateral tests=5016, joint tests=10032
+n=3, quotas=(1, 1, 1), complete=True: profiles=46656, stable-count histogram=[(1, 34080), (2, 11484), (3, 1092)], IR=1586304, improvement cases=424440, unilateral tests=904860, joint tests=0
+n=3, quotas=(2, 1), complete=False: profiles=32000, stable-count histogram=[(1, 31880), (2, 120)], IR=168278, improvement cases=21708, unilateral tests=385440, joint tests=0
+Chain n=1..64: 4434 reports, 2080 positive-gain points
+PASS: exact enumeration and deterministic TikZ regeneration

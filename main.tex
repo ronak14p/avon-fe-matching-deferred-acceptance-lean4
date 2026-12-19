@@ -1,0 +1,657 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,inner=1.08in,outer=1.08in,top=1.02in,bottom=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,tikz,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{182B44}
+\definecolor{sea}{HTML}{006960}
+\definecolor{clay}{HTML}{AE441D}
+\definecolor{rule}{HTML}{7E90A4}
+\hypersetup{pdftitle={The price of a receiver's rank gain},pdfsubject={Deferred acceptance, incentives and blocking pairs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{sea}MATCHING MARKETS}
+\fancyhead[R]{\footnotesize\color{ink}Deferred acceptance and blocking pairs}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\parthead}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{sea}#1}\quad}
+\newcommand{\id}[1]{\texttt{#1}}
+\newcommand{\Da}{\mathrm{DA}}
+\newcommand{\IR}{\mathrm{IR}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\pair}[3]{#2\mathrel{\sim_{#1}}#3}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.08}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{sea} MARKET DESIGN\hfill FORMAL ECONOMICS}
+\par\vspace{7pt}\hrule height .65pt\vspace{17pt}
+\noindent{\huge\bfseries\color{ink}The price of a receiver's rank gain}\par
+\vspace{6pt}
+\noindent{\large Deferred acceptance, blocking pairs and a sharp frontier}\par
+\vspace{17pt}
+\noindent\textbf{Abstract}\par
+\noindent A receiver changes her list and obtains a better partner. How many pairs
+can now block the outcome under the original preferences? With consecutive
+scores, her gain plus the number of blocking pairs cannot exceed the
+number of partners originally ranked above her assignment. For each $n$
+we construct a single market with $n+1$ agents on each side where every
+positive gain $g\le n$ is attainable and \emph{every} reported stable
+outcome delivering that gain has exactly $n-g$ true blocking pairs.
+The proof identifies each blocker. A Lean~4 development also derives
+termination, the blocking lemma, proposer incentives, the stable lattice
+and rural-hospital invariance from strict lists with an outside option.
+Independent exhaustive checks cover 79,281 preference profiles.
+
+\parthead{Why count blocking pairs?}
+In a residency match, a department that declines its current candidate
+may start a sequence of reassignments. Receiving a better candidate tells
+us little by itself about who would still agree to trade. The same question
+arises for school seats and for indivisible compute reservations when
+each job needs one slot and both sides have strict priorities. Transfers,
+couples, bundles and complementarities fall outside this model.
+
+Stability is evaluated twice. Reported stability determines the mechanism's
+output. True blocking pairs measure the opportunities that remain after
+the report. The distinction matters even when the manipulator benefits.
+Earlier work examines stability-preserving manipulations and shows that
+a suboptimal manipulation may produce instability \cite{vg}. We ask for
+the entire set of possible positive gains and the number of blockers
+conditional on each gain.
+
+\lead{Main finding} In our family the most successful lie leaves no true
+block. Giving up one rank from that maximum adds exactly one blocker.
+This is a conditional identity in a specified market. The general result
+is a one-sided bound. Sections 8 and 9 give both results and the construction.
+The other theorems build the classical foundation used to certify them.
+\newpage
+\parthead{Strict lists, seats and outside options}
+Let $P$ and $S$ be finite sets of proposers and seats. A profile $m$
+is a pair of score functions
+\[
+ a_i(s)\in\N,\qquad b_s(i)\in\N,\qquad i\in P,\quad s\in S.
+\]
+Higher scores are preferred. A zero excludes an alternative. Positive
+entries in each row are distinct. An assignment can use an edge only
+when both entries are positive. Each side can exclude a partner
+independently, which is essential when a report changes acceptability.
+
+\lead{A representation by realized scores} Write $x=(u_x,v_x)$ for a
+pair of nonnegative integer vectors. Define
+\[
+ \pair{x}{i}{s}
+ \quad\Longleftrightarrow\quad
+ a_i(s)=u_x(i)>0\quad\text{and}\quad b_s(i)=v_x(s)>0.
+\]
+Individual rationality, denoted $\IR(x)$, requires every positive coordinate
+of either vector to have a partner in this relation. Strictness makes that
+partner unique. Thus a pair of supported vectors specifies a partial
+one-to-one matching, with zero for every unmatched agent. Conversely
+one obtains the vectors by reading the two scores on each matched edge.
+
+A pair $(i,s)$ blocks $x$ when
+\[
+ u_x(i)<a_i(s)\quad\text{and}\quad v_x(s)<b_s(i).
+\]
+A stable outcome has individual rationality and no block. The first
+inequality alone means that $i$ would move to $s$. Both inequalities
+together imply mutual acceptability, including when either agent is
+unmatched. Write $x\succeq_P y$ if $u_x(i)\ge u_y(i)$ for every $i$.
+
+\lead{Where capacities enter} An ownership map assigns each seat to a
+hospital. Its quota is the number of seats in its fibre, possibly zero.
+For the ordinary responsive model, give all seats the same hospital
+priority list. Expand each acceptable hospital to a contiguous block
+on every applicant's list, using a fixed strict order within that block.
+An applicant compares different hospitals before considering seat order.
+Section 6 specifies the exact stability test and the assumptions needed
+for the roster theorem. Our formal objects retain the seat labels.
+
+\lead{Finiteness as a separate assumption} Much of the argument needs
+only one finite side. We will use the following counting fact repeatedly.
+For $D\subseteq A$ finite, suppose every $a\in D$ has a path
+$a\,R\,b\,T\,c$ ending in $D$. If $b$ determines its predecessor and $c$
+determines its intermediate point, choosing one path per $a$ gives an
+injection from $D$ to itself. Every member of $D$ therefore ends a path.
+This is the lemma \id{cover}.
+\newpage
+\parthead{Deferred acceptance by increasing cutoffs}
+The proposal procedure of Gale and Shapley \cite{gs} can skip a proposal
+that a seat would reject immediately. To describe the resulting sequence
+of accepted offers, store just the current score $c_s$ held by each seat,
+initially zero. For a proposer $i$ let
+\[
+ E_i(c)=\{s:b_s(i)>0,\ b_s(i)\ge c_s\},\qquad
+ U_i(c)=\max\bigl(\{0\}\cup\{a_i(s):s\in E_i(c)\}\bigr).
+\]
+A move picks any $i,s$ with
+\[
+ a_i(s)=U_i(c)>0,\qquad b_s(i)>c_s,
+\]
+sets $c_s$ to $b_s(i)$ and leaves all other cutoffs unchanged. A held
+partner remains eligible at equality. During a run the vector
+$(U(c),c)$ may include proposers still waiting to make an offer.
+Only at a terminal state do we read it as the assignment.
+
+\begin{thm}[Termination and stability]
+Every run has at most $|P||S|$ moves. Every prefix admits a continuation
+to a terminal state. Every terminal state reachable from zero is stable.
+\end{thm}
+\begin{proof}
+Cutoffs only rise, so eligibility shrinks and $U_i$ weakly decreases.
+At the new cutoff the incoming proposer is still eligible at her previous
+best score. A previous holder at any other seat is still eligible there,
+also at her previous best score. Induction shows that every positive
+cutoff has a holder in the pair relation of Section 2. Strictness makes
+a currently held proposer unable to move. The rule consequently implements
+a free proposer's best remaining acceptable offer.
+
+Count the pairs in
+\[
+ A(c)=\{(i,s):0<b_s(i)\le c_s\}.
+\]
+Every update preserves this set and adds at least the incoming edge.
+This proves the length bound. If a move exists, take one and recurse on
+the remaining length budget. The formal continuation records all the
+successive moves, so no scheduling assumption is needed.
+
+At termination, a positive $U_i(c)$ is attained by an eligible seat.
+Its priority for $i$ must equal its cutoff or a move is still possible.
+Together with the holder invariant this proves individual rationality.
+A blocking seat would be eligible and strictly better than $U_i(c)$,
+contradicting the maximum.
+\end{proof}
+
+\lead{Quantifier order} Write $\Da(m,x)$ for the existence of a terminal
+run with outcome $x$. The argument establishes existence for every market
+and stability for every such run. Uniqueness follows from optimality
+and opposition below. No deterministic tie-breaking between simultaneous
+offers enters the proof.
+\newpage
+\parthead{The blocking lemma with an identified outsider}
+Let $x$ be a proposer DA outcome and $y$ any individually rational
+assignment under the same true profile. Write
+\[
+ W=\{i:u_y(i)>u_x(i)\},\qquad T=\{s:\exists i\in W,\ \pair{y}{i}{s}\}.
+\]
+The following form of the blocking lemma specifies both endpoints
+\cite{gsot,rs}. The restriction on the proposer will matter for a
+coalition that changes only its own reports.
+
+\begin{lem}[Blocking lemma]
+If $W$ is nonempty, some pair in $(P\setminus W)\times T$ blocks $y$.
+\end{lem}
+\begin{proof}
+Denote the final cutoffs by $f$. For each $s\in T$, its partner $i$ in
+$y$ prefers $s$ to $x$. Stability of $x$ implies $f_s>v_y(s)$.
+Equality would give $i$ the same partner by strictness.
+
+Suppose no such outsider block exists. At any earlier cutoff $c\le f$,
+if $s\in T$ holds $j$ at $c_s>v_y(s)$, then $j\in W$. Otherwise
+\[
+ a_j(s)=U_j(c)\ge U_j(f)=u_x(j)\ge u_y(j).
+\]
+Equality throughout would put $j$ at $s$ in $y$, contradicting
+$c_s>v_y(s)$. A strict inequality gives the forbidden block.
+In particular all final holders of $T$ lie in $W$. Since $T$ and $W$
+are paired bijectively by $y$, these final holders exhaust $W$.
+
+Consider the last update to any seat of $T$, say $s$, with cutoffs $c$
+just before it. The other target seats already have their final holders.
+The $y$-partner $i$ of $s$ cannot be its final holder, since $f_s>v_y(s)$.
+Thus $i$ is already held at some other target at her final score. If
+$c_s\le v_y(s)$, she could still attain $u_y(i)>u_x(i)$, a contradiction.
+
+It follows that $c_s>v_y(s)$. Its old holder $j$ must belong to $W$ by
+the outsider argument. Yet $j$ cannot be the new holder of $s$, since
+the cutoff increases strictly. Her final target must then be one of
+the unchanged seats already holding her. This gives her two seats at
+the same time, contradicting strictness.
+\end{proof}
+
+\begin{cor}[Proposer optimum]
+For every stable $y$, $x\succeq_P y$.
+\end{cor}
+\noindent Indeed, a strict improvement for any proposer would imply a block
+of $y$. No assertion of efficiency among arbitrary assignments is required.
+\newpage
+\parthead{Opposition and the stable lattice}
+Suppose $x,y$ are stable under the same profile. If $\pair{x}{i}{s}$
+and $u_x(i)>u_y(i)$, stability of $y$ forces $v_y(s)>v_x(s)$. As before,
+equality would identify the same pair. This implication holds even if
+only $y$ is stable and the edge at $x$ is given.
+
+\begin{thm}[Lone wolves and opposition]
+The same agents are matched at $x$ and $y$ on both sides. For every
+$\pair{x}{i}{s}$ we have
+\[
+ u_x(i)\le u_y(i)\ \Longleftrightarrow\ v_y(s)\le v_x(s).
+\]
+Moreover $x\succeq_P y$ if and only if $v_x\le v_y$ pointwise.
+\end{thm}
+\begin{proof}
+Let $D=\{i:u_x(i)>u_y(i)\}$. Following each member's $x$ edge leads
+to a seat that strictly prefers $y$. Following its $y$ edge leads back
+into $D$, by the same implication with sides reversed. The counting
+fact of Section 2 shows that each member of $D$ is also matched at $y$,
+at a seat preferring $y$. This excludes an unmatched proposer at $y$
+who was matched at $x$. Interchanging outcomes and sides gives the
+two invariances.
+
+If $i$ prefers $y$, apply the same argument to the reversed comparison
+to see that her $x$ seat prefers $x$. Equal positive proposer scores
+identify the same seat. This proves the local equivalence. For global
+reversal, any seat strictly preferring $x$ has an $x$ partner strictly
+preferring $y$, and conversely with sides exchanged.
+\end{proof}
+
+\begin{thm}[Lattice and extrema]
+Stable outcomes form a lattice under $\succeq_P$. Its operations are
+\[
+ x\vee y=(\max(u_x,u_y),\min(v_x,v_y)),\qquad
+ x\wedge y=(\min(u_x,u_y),\max(v_x,v_y)).
+\]
+DA gives the unique proposer maximum and receiver minimum.
+\end{thm}
+\begin{proof}
+For the join, each better proposer edge is the worse edge of its
+receiver, and conversely, by opposition. Thus all positive coordinates
+are supported. A block would improve on both proposer scores and at
+least one receiver score, blocking one input. Reverse sides for the
+meet. The universal properties are pointwise. Mutual proposer dominance
+forces equality of both vectors by global reversal. Apply Corollary 3
+and reversal to obtain uniqueness and receiver pessimism.
+\end{proof}
+\newpage
+\parthead{Capacities and rural hospitals}
+A hospital $H$ owns a subset of $S$. Its roster at $x$ consists of
+the applicants paired to seats in $H$. Strictness injects this roster
+into $H$, proving the quota bound. A vacancy is a seat $s\in H$ with
+$v_x(s)=0$. We use three restrictions, collected as \id{Group}.
+
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Each seat of $H$ accepts the same set of applicants.
+\item Each applicant accepts all or none of $H$.
+\item If an acceptable outside seat ranks below one seat of $H$ for
+an applicant, it ranks below every seat of $H$ for that applicant.
+\end{enumerate}
+
+\lead{Projection to the hospital test} An external block consists of an
+applicant outside the roster who prefers some seat of $H$ to her assignment
+and some seat of $H$ that would take her. Under the interval and
+acceptability conditions, she prefers \emph{every} seat of $H$ to her
+assignment. Thus stability is equivalent to individual rationality,
+absence of external blocks and absence of internal blocking moves
+by incumbents. This is the equivalence \id{projection}. With common
+hospital priorities, willingness to take her means a vacancy for an
+acceptable applicant or the displacement of someone ranked lower.
+The internal condition keeps seat labels in order. With common seat
+order, a lower-priority incumbent ahead of a higher-priority incumbent
+would create an internal block, as would an earlier vacancy.
+
+\begin{thm}[Rural hospitals {\cite{rural}}]
+Every hospital has the same occupied seats in all stable outcomes. If
+a hospital has a vacancy in one stable outcome, its entire roster is
+invariant under the three restrictions above.
+\end{thm}
+\begin{proof}
+Apply lone-wolf invariance on the seat side to obtain the first claim.
+Suppose first $x\succeq_P y$ and $H$ has a vacancy at $y$. If an
+$x$ incumbent were outside $H$ at $y$, she would strictly prefer her
+$x$ seat to her $y$ assignment. By contiguity or unemployment she would
+prefer the vacant seat as well. Shared acceptability makes this a block.
+The $x$ roster is therefore included in the $y$ roster. Equal finite
+occupancy makes the inclusion equality. In the general case apply this
+argument to $x\vee y$ and each input.
+\end{proof}
+
+\lead{Scope} Shared acceptability suffices for the roster proof even
+if priorities vary across seats. Receiver pessimism compares individual
+seat scores. The theorem makes no comparison between arbitrary utilities
+over bundles of hires. Hospitals with zero quota have empty rosters.
+\newpage
+\parthead{Truthful proposals and a minimal obstruction}
+\begin{thm}[Dubins--Freedman and Roth {\cite{df,roth}}]
+Let $x$ be truthful proposer DA. Change only the proposer rows in a
+nonempty coalition $C$. No outcome stable for the reports makes every
+member of $C$ strictly better off under the true lists. In particular
+truthful reporting is a dominant strategy for an individual proposer.
+\end{thm}
+\begin{proof}
+Suppose every coalition member gains. Revalue each reported pair at
+the true proposer score and keep the receiver scores. A gaining
+member has a mutually acceptable pair since her score strictly exceeds
+a nonnegative baseline. Every outsider's list is unchanged. Thus the
+resulting true assignment $y$ is individually rational. Its set $W$
+of strict gainers includes $C$. Lemma 2 supplies a block with a
+proposer outside $W$, hence outside $C$. Both agents of this block
+reported truthfully, so the block persists under the reports.
+\end{proof}
+
+The quantifier is \emph{every member strictly gains}. The proof does not
+exclude a change helping one member while another is indifferent.
+It allows the mechanism to pick \emph{any} stable reported outcome.
+
+\lead{Two agents on each side} In the following profile both sides list
+both partners. Each row runs from best to worst.
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad\qquad}ll@{}}
+\toprule
+Applicant & Seats & Seat & Applicants\\\midrule
+$p_0$ & $s_0,s_1$ & $s_0$ & $p_1,p_0$\\
+$p_1$ & $s_1,s_0$ & $s_1$ & $p_0,p_1$\\\bottomrule
+\end{tabular}
+\end{center}
+Both the diagonal and the exchange are stable. Proposer DA chooses
+the diagonal. If $s_0$ lists only $p_1$, the exchange is stable and
+the matched-seat invariant forces $s_0$ to receive $p_1$ in every
+stable selection. If $p_0$ instead lists only $s_0$ at the original
+profile, the diagonal is stable and the matched-proposer invariant
+forces $p_0$ to receive $s_0$. Simultaneous strategy-proofness would
+therefore require both $p_0$ and $p_1$ at $s_0$ in the original profile.
+No stable deterministic selection on this domain can satisfy it.
+
+\lead{Minimality} If a receiver obtains a strictly better proposer, that
+proposer must have had a strictly better seat originally, by stability.
+This needs a second seat. If the proposer is alone, her former seat is
+now vacant, still wants her and would block the reported assignment.
+Thus both sides need at least two agents. The example permits deletion
+from lists and makes no minimality claim for permutation-only reports.
+\newpage
+\parthead{A gain bound and the family that attains it}
+Fix a seat $s$. Change only $s$'s list, and let the new outcome $y$ be
+stable under the report. Suppose $s$ obtains applicant $k$ with true
+score $d=b_s(k)>0$, weakly above its original score $c=v_x(s)$. Let $L$
+bound the true scores in that row. Keep proposer scores $u_y$ and
+evaluate the assignment at true priorities. Define its stability gap
+$B$ as the number of true blocking pairs. This counts pairs, independently
+of their rank differences.
+
+\begin{thm}[Gain and gap]
+For $g=d-c$,
+\[
+ B=\big|\{i:u_y(i)<a_i(s),\ d<b_s(i)\}\big|,
+ \qquad g+B\le L-c.
+\]
+\end{thm}
+\begin{proof}
+A block at another seat would persist under the report. At $s$ the
+displayed test is precisely the true blocking condition. Each blocker
+uses a distinct integer score in $(d,L]$. Thus $B\le L-d$.
+\end{proof}
+With consecutive positive scores starting at one and $L$ the highest
+score, $g$ counts positions gained and $L-c$ counts alternatives above
+the baseline. Sparse scores still give a valid numerical bound but can
+leave slack. The inequality needs no stability assumption on $x$.
+
+\lead{A fixed market for each $n\ge1$} Index both sides by $0,\ldots,n$.
+Unlisted edges are unacceptable. The ordinary score order is
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Agent & Preference list\\\midrule
+$p_0$ & $s_0,\ s_1$\\
+$p_i$ for $1\le i<n$ & $s_i,\ s_0,\ s_{i+1}$\\
+$p_n$ & $s_n,\ s_0$\\
+$s_0$ & $p_1,\ p_2,\ldots,p_n,\ p_0$\\
+$s_t$ for $1\le t\le n$ & $p_{t-1},\ p_t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In Lean each applicant scores the home seat 3, the distinct central
+seat 2 and the successor 1. A peripheral seat scores the predecessor
+2 and its own applicant 1. At the centre $b_0(0)=1$ and
+$b_0(k)=n+2-k$ for $1\le k\le n$. The diagonal gives every proposer
+her first choice, hence is stable and is the truthful DA outcome.
+The centre starts at its last choice. Theorem 8 gives $g+B\le n$.
+\newpage
+\parthead{Every positive gain pins down every blocker}
+\begin{thm}[Exact frontier]
+In the preceding market, for each $1\le g\le n$ there is a unilateral
+report at $s_0$ giving gain $g$ under proposer DA. Under any such report,
+every reported stable outcome giving this gain has as its true blocking
+pairs exactly $(p_i,s_0)$ for $1\le i\le n-g$. In particular $g+B=n$.
+\end{thm}
+\begin{proof}
+Write $k=n+1-g$. The centre must receive $p_k$. We show in increasing
+order of $i<k$ that $p_i$ must receive $s_{i+1}$. The centre is taken,
+and for $i>0$ the previous step put $p_{i-1}$ at $s_i$. Hence $p_i$
+cannot be at home. The only remaining acceptable seat is $s_{i+1}$,
+where she has highest priority. Leaving her unmatched would block the
+reported outcome. This proves the induction. Each $p_i$ with $0<i<k$
+prefers the centre to her successor seat and is preferred to $p_k$ by
+the centre. No other applicant outranks $p_k$ there. All other seats
+are unchanged, so Theorem 8 excludes further blocks.
+
+For existence, let the centre list only $p_k$. Give the first $k$
+applicants their successors, $p_k$ the centre and all later applicants
+their home seats. The first $k$ peripheral seats receive their top
+choices. At every later peripheral seat the only possible higher-priority
+entrant prefers her current assignment. The centre accepts just its
+holder. This certifies reported stability. By matched-seat invariance
+every reported stable assignment fills the centre with $p_k$, including
+the outcome of DA.
+\end{proof}
+
+\begin{center}
+\input{cascade.tex}
+\end{center}
+\noindent{\small\textbf{Figure 1.} At $n=6$, $k=4$, the centre gains
+three ranks. Solid teal edges give the reported assignment. Grey dots
+mark displaced home edges. The three dashed orange edges block under
+the true lists.}
+
+\lead{Interpretation} The centre takes $p_k$ only after displacing the
+earlier applicants who outrank her at the centre. Each such displaced
+applicant creates exactly one complaint that both parties would act on.
+The argument pins down the complaints without requiring uniqueness
+of the reported stable selection.
+\newpage
+\parthead{Independent finite checks}
+The verification program uses integer ranks and a proposal queue.
+It enumerates partial functions from applicants to hospitals subject
+to quotas, filters unacceptable assignments and tests blocks directly
+against vacancies and the worst incumbent priority. This computation
+does not invoke the formal cutoff transition. For capacity two it also
+compares the direct proposal queue to the expanded-seat queue.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Domain & Profiles & IR assignments & One & Two & Three\\
+\midrule
+$2\times2$, partial & 625 & 1,687 & 623 & 2 & 0\\
+$3\times3$, complete & 46,656 & 1,586,304 & 34,080 & 11,484 & 1,092\\
+$3\times(2,1)$, partial & 32,000 & 168,278 & 31,880 & 120 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small\textbf{Table 1.} The last three columns count labelled
+profiles by the number of stable assignments. Partial lists include
+the empty list. The third row has three applicants and two hospitals.}
+
+For every profile the checks compare all stable assignments for extremal
+scores, invariant occupancy, underfilled rosters and lattice closure.
+Each individually rational assignment with a strict proposer gain is
+tested for a block of the required form. Every unilateral proposer
+deviation in the stated domain is compared to every reported stable
+outcome. In the first row the program also tests joint deviations.
+
+\begin{center}
+\input{frontier.tex}
+\end{center}
+\noindent{\small\textbf{Figure 2.} Realized positive gains $g$ and true
+blocking counts $B$. Both axes are scaled by the indicated market
+parameter. The hollow point $g=0$ lies outside the claim. Lines guide
+the eye between discrete outcomes.}
+
+\lead{Parameter sweep} For $1\le n\le5$ the checker runs every ordered
+subset report at the centre. For $6\le n\le64$ it runs every positive-gain
+singleton report. In 4,434 runs it recovers 2,080 distinct triples
+$(n,g,B)$ with positive gains and checks the identities of the blockers.
+The universal proof of Theorem 9 uses induction and holds without the
+enumeration cutoff.
+\newpage
+\parthead{Granular assumption record}
+The tables list the declared hypotheses, including redundant premises,
+of all 60 theorems. The prefix \id{FE.} is suppressed. Each profile
+has the strict positive-row fields of \id{Market}. Arbitrary pay vectors,
+indices and maps carry no implicit feasibility restrictions. Write
+$F_A$ for \id{Fintype A}, $f_A$ for \id{Finite A} and a dash for no
+finiteness class. The symbols $X,Y$ mean stability at $x,y$ in the
+same market, $D_x$ means $\Da(m,x)$, $p_x(i,s)$ denotes the pair
+relation, $R$ a run to $c$, and $E$ a step $c\to d$ at $(i,s)$.
+The receipt includes the literal Lean signatures.
+
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{center}
+\begin{tabular}{@{}p{.30\linewidth}p{.13\linewidth}p{.49\linewidth}@{}}
+\toprule
+Declaration & Classes & Premises beyond the data\\\midrule
+\id{Pair.slot}, \id{Pair.agent} & --- & Two $x$ pairs sharing applicant, resp.\ seat\\
+\id{Pair.up}, \id{Pair.vp}, \id{Pair.rev} & --- & $p_x(i,s)$\\
+\id{Stable.rev} & --- & $X$\\
+\id{Pair.same} & --- & $p_x(i,s),\IR(y),u_x(i)=u_y(i)$\\
+\id{cover} & $f_A$ & Left uniqueness of $R,T$, path back into $D$ from every member, $a\in D$ (Section 2)\\
+\id{eligible} & $F_S$ & $0<b_s(i),\ c_s\le b_s(i)$\\
+\id{bestDown} & $F_S$ & $c\le d$ pointwise\\
+\id{Step.mono}, \id{Step.newPair} & $F_S$ & $E$\\
+\id{Step.kept} & $F_S$ & $E$, pair $(j,t)$ at $c$, $t\ne s$\\
+\id{Run.held} & $F_S$ & $R,\ c_t>0$\\
+\id{Run.stable} & $F_S$ & $R$, no outgoing step\\
+\id{DA.stable} & $F_S$ & $D_x$\\
+\id{Step.growth} & $F_P,F_S$ & $E$\\
+\id{Run.bound}, \id{finish} & $F_P,F_S$ & $R$\\
+\id{existsDA} & $F_P,F_S$ & None\\\midrule
+\id{worse} & --- & $p_x(i,s),Y,\ u_y(i)<u_x(i)$\\
+\id{cycle} & $f_P$ & $X,Y,\ u_y(i)<u_x(i)$\\
+\id{loneWolf} & $f_P$ & $X,Y$\\
+\id{opposition} & $f_P$ & $X,Y,p_x(i,s)$\\
+\id{reversal} & --- & $X,Y$\\
+\id{joinStable} & $f_S$ & $X,Y$\\
+\id{meetStable} & $f_P$ & $X,Y$\\
+\id{lattice} & --- & Arbitrary $x,y,z$, no market required\\
+\id{unique} & --- & $X,Y,\ x\succeq_P y,\ y\succeq_P x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\normalsize
+\noindent\textbf{Reading the record.} For instance, \id{reversal} needs
+neither finite side. The stronger edgewise statement \id{opposition}
+uses a finite set of proposers to close the comparison paths.
+\newpage
+\parthead{Assumptions for capacities and incentives}
+\renewcommand{\arraystretch}{1.08}
+Write $G$ for the three \id{Group} fields, $V_x$ for a vacancy in the
+specified group and $Y_r$ for stability under report $r$. Write $C_s$
+for \id{Changes}, meaning $a^r=a$ and $b^r_t=b_t$ for $t\ne s$.
+Here $A=(F_S,f_P)$. A superscript $r$ on a pair specifies the report.
+\small
+\begin{center}
+\begin{tabular}{@{}p{.30\linewidth}p{.13\linewidth}p{.49\linewidth}@{}}
+\toprule
+Declaration & Classes & Premises beyond the data\\\midrule
+\id{hospitalStable} & --- & $X$, all seats in group preferred, $t$ in group\\
+\id{inclusion} & --- & $G,X,Y,x\succeq_P y,V_y$, $i$ on $x$ roster\\
+\id{rosterReverse} & $f_S$ & $X,Y$, roster inclusion $x\subseteq y$, $i$ on $y$ roster\\
+\id{rural} & $f_S$ & $G,X,Y,V_x$\\
+\id{occupancy} & $f_S$ & $X,Y$, arbitrary finite seat subset\\
+\id{projection} & --- & Ownership map, $G$ on every fibre\\
+\id{quota} & $F_P,F_S$ & Decidable hospital equality and decidable roster membership\\\midrule
+\id{outsideBlock} & $F_S$ & $\IR(y),c\le f$, pair $(i,s)$ at $c$, $v_y(s)<c_s,\ u_y(i)\le U_i(f)$\\
+\id{blocking} & $A$ & $D_x,\IR(y),\exists i,\ u_x(i)<u_y(i)$\\
+\id{optimal}, \id{pessimal} & $A$ & $D_x,Y$\\
+\id{confluence} & $A$ & $D_x,D_y$\\
+\id{coalition} & $A$ & $D_x,Y_r,b^r=b,C\ne\varnothing$, unchanged proposer rows off $C$\\
+\id{strategyProof} & $A$ & $D_x,Y_r,b^r=b$, unchanged proposer rows off $i$, $p_y^r(i,s)$\\
+\id{minimal} & --- & $P$ or $S$ subsingleton, $X,C_s,Y_r,p_y^r(k,s)$\\
+\id{localize} & --- & $C_s,Y_r,t\ne s,\ u_y(i)<a_i(t)$\\
+\id{budget} & $F_P$ & $b_s\le L,\ c\le d\le L$, arbitrary proposer vector\\
+\id{revalue} & $F_P,F_S$ & $C_s,Y_r,p_y^r(k,s),0<b_s(k)$\\
+\id{gainGap} & $F_P,F_S$ & As in \id{revalue}, $b_s\le L,v_x(s)\le b_s(k)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The following names add the prefix \id{Chain.} and use
+$\mathrm{Fin}(n+1)$ on both sides. All finite instances are inferred.
+Let $T$ be the family, $O_k$ the singleton report and $q$ an arbitrary
+centre report. The final three declarations specialize to $n=1$.
+\begin{center}
+\begin{tabular}{@{}p{.39\linewidth}p{.54\linewidth}@{}}
+\toprule
+Declaration & Premises beyond the data\\\midrule
+\id{diagonal}, \id{changed} & None\\
+\id{truthful} & $\Da(T,x)$\\
+\id{shifted}, \id{attainable} & $k\ne0$\\
+\id{force} & $k\ne0$, stability of $z$ under $O_k$\\
+\id{cascade} & $C_0$ from $T$ to $q$, stable $z$ under $q$, $p_z^q(k,0),i<k$\\
+\id{frontier} & Same first three premises as \id{cascade}, $k\ne0$\\
+\id{exactTradeoff} & $\Da(T,x),\ 0<g\le n$\\
+\id{dropStable} & None\\
+\id{receiverLie} & $\Da(T,x)$ and stability of $y$ under $O_1$\\
+\id{impossible} & Selection stable at every two-by-two profile\\
+\bottomrule
+\end{tabular}
+\end{center}
+\normalsize
+\newpage
+\parthead{Provenance and verification}
+The classical theorems follow the matching literature
+\cite{gs,df,roth,gsot,rural,rs}. The assumption record follows the
+practice of Formal Economics \cite{fe}. Other Lean developments
+already cover substantial parts of the theory. In particular,
+CSLib Frontier documents the blocking lemma, coalitional incentives,
+seat cloning and rural hospitals \cite{cslib}. Our development imports
+Mathlib and derives these results directly from supported scores and
+cutoff histories. The contribution proposed here is the single-market
+attainment and rigidity result of Theorem 9, together with its formal
+proof. We make no priority claim for formalizing the classical results.
+
+\lead{Proof boundary} Lean 4.33.1 and the matching Mathlib release
+check the theorem statements in the record. The audit runs
+\id{\#print axioms} and \id{\#check} for each theorem. The union of the
+dependencies is \id{propext}, \id{Classical.choice} and \id{Quot.sound}.
+The formal DA is a relation on runs. The separate executable enumerator
+provides finite checks and the figure data. It is outside the trusted
+proof argument. The tables of computational counts are empirical outputs
+of that enumerator.
+
+\lead{Reproduction} Run \id{build.sh} with the pinned Lean environment,
+Python, Tectonic and Poppler available. The script rebuilds the proofs,
+regenerates the audit, recomputes the finite checks, typesets the paper
+with a fixed epoch and verifies the distributed checksums.
+
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{3pt}
+\bibitem{gs} D. Gale and L. S. Shapley (1962). College admissions and the
+stability of marriage. \emph{American Mathematical Monthly} 69, 9--15.
+\bibitem{df} L. E. Dubins and D. A. Freedman (1981). Machiavelli and the
+Gale--Shapley algorithm. \emph{American Mathematical Monthly} 88, 485--494.
+\bibitem{roth} A. E. Roth (1982). The economics of matching. Stability and
+incentives. \emph{Mathematics of Operations Research} 7, 617--628.
+\bibitem{gsot} D. Gale and M. Sotomayor (1985). Some remarks on the stable
+matching problem. \emph{Discrete Applied Mathematics} 11, 223--232.
+\bibitem{rural} A. E. Roth (1986). On the allocation of residents to rural
+hospitals. \emph{Econometrica} 54, 425--427.
+\bibitem{rs} A. E. Roth and M. Sotomayor (1990). \emph{Two-Sided Matching}.
+Cambridge University Press, especially Lemma 3.5.
+\bibitem{vg} R. Vaish and D. Garg (2017). Manipulating Gale--Shapley algorithm.
+Preserving stability and remaining inconspicuous.
+\href{https://ijcai.org/Proceedings/2017/62}{\emph{IJCAI}, paper 62}.
+\bibitem{fe} Formal Economics. \href{https://github.com/formal-economics/formal-economics}{Lean library and assumption records}.
+\bibitem{cslib} CSLib Frontier. Stable matching modules,
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Algorithms/Lean/StableMatching/Blocking.html}{\id{Blocking}} and
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Algorithms/Lean/StableMatching/ManyToOne.html}{\id{ManyToOne}}.
+\end{thebibliography}
+\endgroup
+\end{document}

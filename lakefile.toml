@@ -1,0 +1,14 @@
+name = "matching"
+defaultTargets = ["Matching"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Matching"
+roots = ["Market", "Structure", "Capacity", "Incentives", "Bounds", "Matching"]
